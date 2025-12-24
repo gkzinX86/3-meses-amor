@@ -1,0 +1,309 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #1a0033 0%, #b19cd9 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Partículas flutuantes (mais animadas) */
+.particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: rgba(177, 156, 217, 0.4);
+    border-radius: 50%;
+    animation: float 20s infinite ease-in-out, pulse 3s infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) translateX(0) scale(1);
+        opacity: 0;
+    }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.8; }
+    50% {
+        transform: translateY(-80vh) translateX(30px) scale(1.2);
+    }
+}
+
+@keyframes pulse {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Container da carta */
+.letter-container {
+    background: rgba(255, 255, 255, 0.9);
+    max-width: 500px;
+    width: 85%;
+    padding: 40px 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    position: relative;
+    animation: fadeInUp 1.2s ease-out;
+    backdrop-filter: blur(5px);
+    transition: all 0.4s ease;
+}
+
+.letter-container:hover {
+    box-shadow: 0 20px 50px rgba(177, 156, 217, 0.5);
+    transform: translateY(-3px);
+    animation: glowPulse 2s infinite alternate;
+}
+
+@keyframes glowPulse {
+    from { box-shadow: 0 20px 50px rgba(177, 156, 217, 0.5); }
+    to { box-shadow: 0 25px 70px rgba(177, 156, 217, 0.8); }
+}
+
+/* Botão de música */
+.music-control {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(177, 156, 217, 0.8);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    font-size: 18px;
+    color: white;
+    animation: fadeIn 1s ease-out 0.2s both;
+    transition: background 0.3s;
+}
+
+.music-control:hover {
+    background: rgba(177, 156, 217, 1);
+}
+
+/* Coração pulsante */
+.heart {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 50px;
+    animation: heartbeat 1.8s infinite;
+    filter: drop-shadow(0 0 8px rgba(177, 156, 217, 0.6));
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: translateX(-50%) scale(1); }
+    25% { transform: translateX(-50%) scale(1.15); }
+    50% { transform: translateX(-50%) scale(1); }
+}
+
+/* Título com efeito typewriter */
+.title {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid #b19cd9;
+    animation: typewriter 3s steps(15, end) 0.5s both, blink-caret 0.75s step-end infinite;
+    background: linear-gradient(135deg, #1a0033, #b19cd9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+@keyframes typewriter {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent; }
+    50% { border-color: #b19cd9; }
+}
+
+/* Data */
+.date {
+    text-align: center;
+    font-size: 14px;
+    color: #7d5a8f;
+    margin-bottom: 30px;
+    font-style: italic;
+    animation: fadeIn 1s ease-out 0.7s both;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Conteúdo */
+.content {
+    line-height: 1.7;
+    color: #333;
+    font-size: 16px;
+    text-align: justify;
+    animation: fadeIn 1s ease-out 1s both;
+}
+
+.content p {
+    margin-bottom: 18px;
+    animation: fadeInText 1s ease-out both, slideUp 1s ease-out both;
+}
+
+.content p:nth-child(1) { animation-delay: 1.2s; }
+.content p:nth-child(2) { animation-delay: 1.5s; }
+.content p:nth-child(3) { animation-delay: 1.8s; }
+.content p:nth-child(4) { animation-delay: 2.1s; }
+.content p:nth-child(5) { animation-delay: 2.4s; }
+.content p:nth-child(6) { animation-delay: 2.7s; }
+
+@keyframes fadeInText {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(20px); }
+    to { transform: translateY(0); }
+}
+
+/* Assinatura */
+.signature {
+    text-align: right;
+    margin-top: 30px;
+    font-size: 16px;
+    font-style: italic;
+    color: #4a1a5c;
+    animation: fadeIn 1s ease-out 2.7s both;
+}
+
+/* Formulário de mensagem */
+.message-form {
+    margin-top: 40px;
+    animation: fadeIn 1s ease-out 3s both;
+}
+
+.message-form textarea {
+    width: 100%;
+    height: 80px;
+    padding: 10px;
+    border: 1px solid #b19cd9;
+    border-radius: 8px;
+    font-family: 'Georgia', serif;
+    font-size: 14px;
+    resize: none;
+    transition: border-color 0.3s;
+}
+
+.message-form textarea:focus {
+    border-color: #4a1a5c;
+    outline: none;
+}
+
+.message-form button {
+    display: block;
+    margin-top: 10px;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #1a0033, #b19cd9);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Georgia', serif;
+    font-size: 14px;
+    transition: background 0.3s;
+}
+
+.message-form button:hover {
+    background: linear-gradient(135deg, #4a1a5c, #b19cd9);
+}
+
+/* Botão para ver mensagens */
+.view-messages-btn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: rgba(177, 156, 217, 0.8);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Georgia', serif;
+    font-size: 14px;
+    transition: background 0.3s;
+}
+
+.view-messages-btn:hover {
+    background: rgba(177, 156, 217, 1);
+}
+
+/* Lista de mensagens (oculta por padrão) */
+.messages-list {
+    margin-top: 20px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 8px;
+    display: none;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.messages-list ul {
+    list-style: none;
+    padding: 0;
+}
+
+.messages-list li {
+    margin-bottom: 10px;
+    padding: 8px;
+    background: #f9f9f9;
+    border-left: 3px solid #b19cd9;
+}
+
+/* Responsivo (modo para celular aprimorado) */
+@media (max-width: 600px) {
+    .letter-container {
+        padding: 30px 20px;
+        animation-duration: 0.8s;
+    }
+    .title {
+        font-size: 22px;
+        animation-duration: 2s;
+    }
+    .content p {
+        animation-duration: 0.8s;
+    }
+    .music-control {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+    .heart {
+        font-size: 40px;
+    }
+}

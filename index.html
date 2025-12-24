@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uma Carta Especial ♡</title>
+    <link rel="stylesheet" href="opening-style.css">
+</head>
+<body>
+    <!-- Partículas de fundo -->
+    <div class="particles-container"></div>
+    
+    <!-- Efeitos de luz -->
+    <div class="light-effect light-1"></div>
+    <div class="light-effect light-2"></div>
+    <div class="light-effect light-3"></div>
+    
+    <!-- Container principal -->
+    <div class="opening-container">
+        <!-- Envelope animado -->
+        <div class="envelope-container">
+            <div class="envelope">
+                <div class="envelope-flap"></div>
+                <div class="envelope-body"></div>
+                <div class="heart-float">💜</div>
+            </div>
+        </div>
+        
+        <!-- Texto principal -->
+        <div class="main-content">
+            <h1 class="main-title">Uma Carta Especial</h1>
+            <p class="subtitle">Esperando por você...</p>
+            <p class="description">Algo especial foi preparado com muito amor</p>
+        </div>
+        
+        <!-- Botão de entrada -->
+        <div class="button-container">
+            <button class="enter-button" id="enterButton">
+                <span class="button-text">Entrar</span>
+                <div class="button-glow"></div>
+            </button>
+        </div>
+        
+        <!-- Indicador de loading -->
+        <div class="loading-indicator">
+            <div class="heart-loader">
+                <div class="heart">💜</div>
+                <div class="heart">💜</div>
+                <div class="heart">💜</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Audio ambiente -->
+    <audio id="ambient-sound" loop>
+        <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav">
+    </audio>
+    
+    <script src="opening-script.js"></script>
+</body>
+</html>
